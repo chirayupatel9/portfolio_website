@@ -8,7 +8,7 @@ export const Resume: React.FC = () => {
     title: "Research Assistant",
     company: "College of Computing and Informatics, Drexel University",
     location: "Philadelphia, PA",
-    period: "June 2024 – Present",
+    period: "June 2024 - Present",
     description: [
       "Worked with Docker containers and managed a Docker Data Fed and Globus instance.",
       "Assisted with research for designing, implementing, and testing the storage adapter from Globus to DCS Store.",
@@ -19,7 +19,7 @@ export const Resume: React.FC = () => {
     title: "Senior Software Developer",
     company: "IT Idol Technologies",
     location: "Valsad, Gujarat, India",
-    period: "December 2022 – August 2023",
+    period: "December 2022 - August 2023",
     description: [
       "Oversaw Agile teams and applied Agile techniques to accelerate development cycles and meet project deadlines.",
       "Encouraged team members to reach objectives, standards, and creative solutions.",
@@ -30,7 +30,7 @@ export const Resume: React.FC = () => {
     title: "Software Developer",
     company: "Grace and Faith Ministries",
     location: "Surat, India",
-    period: "June 2021 – December 2022",
+    period: "June 2021 - December 2022",
     description: [
       "Developed and implemented novel software solutions for clients, resulting in increased customer satisfaction ratings.",
       "Utilized machine learning algorithms to create predictive models that improved the accuracy of sales forecasts, enabling more efficient resource allocation.",
@@ -42,20 +42,26 @@ export const Resume: React.FC = () => {
     {
       degree: "Ph.D. in Electrical Engineering (Machine Learning)",
       school: "Drexel University, Philadelphia, PA",
-      period: "September 2023 – June 2027",
+      period: "September 2023 - June 2027",
       focus: "Specialization in Machine Learning"
+    },
+    {
+      degree: "M.S. in Data Science",
+      school: "Drexel University, Philadelphia, PA",
+      period: "September 2023 - June 2025",
+      focus: "Specialization in Data Science"
     },
     {
       degree: "B.Tech in Computer Science",
       school: "Birla Vishwakarma Mahavidyalaya, Anand, India",
-      period: "August 2017 – July 2021",
+      period: "August 2017 - July 2021",
       focus: "Minor in Mathematics"
     }
   ];
 
   const certifications = [
     "Microsoft Azure Fundamentals - Microsoft (Sept 2022)",
-  "End-to-End Machine Learning with TensorFlow on GCP – Coursera (Oct 2021)",
+  "End-to-End Machine Learning with TensorFlow on GCP - Coursera (Oct 2021)",
   ];
 
   return (
@@ -70,7 +76,7 @@ export const Resume: React.FC = () => {
         >
           <h2 className="text-4xl font-bold mb-6 text-charcoal dark:text-cream">Resume</h2>
           <motion.a
-            href="./static/resume.pdf"
+            href="./resume_chirayu_patel.pdf"
             download
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
