@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send } from 'lucide-react';
+import { Mail, Github, Linkedin, Send, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -8,10 +9,50 @@ export const Contact: React.FC = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // EmailJS configuration - you'll need to replace these with your actual values
+  const EMAILJS_SERVICE_ID = 'service_gip4tnm';
+  const EMAILJS_TEMPLATE_ID = 'template_k0o1i6p';
+  const EMAILJS_PUBLIC_KEY = 'LGJIxe9IW2fjYymT5';
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    try {
+      // Initialize EmailJS with your public key
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+      
+      // Send email using EmailJS
+      const result = await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+          to_email: 'hellochirayu@gmail.com' // Your email address
+        }
+      );
+
+      console.log('Email sent successfully:', result);
+      setSubmitStatus('success');
+      
+      // Reset form after successful submission
+      setFormData({
+        name: '',
+        email: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Error sending email:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -127,15 +168,50 @@ export const Contact: React.FC = () => {
                 className="w-full px-4 py-2 rounded-lg border border-accent/20 bg-cream dark:bg-charcoal text-charcoal dark:text-cream focus:ring-2 focus:ring-accent outline-none transition-colors"
               />
             </div>
-            <motion.button
-              type="submit"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-charcoal px-6 py-3 rounded-lg transition-colors"
-            >
-              <Send className="w-5 h-5" />
-              Send Message
-            </motion.button>
+            <div className="space-y-4">
+              <motion.button
+                type="submit"
+                disabled={isSubmitting}
+                whileHover={!isSubmitting ? { scale: 1.05 } : {}}
+                whileTap={!isSubmitting ? { scale: 0.95 } : {}}
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg transition-colors ${
+                  isSubmitting
+                    ? 'bg-accent/50 text-charcoal/70 cursor-not-allowed'
+                    : 'bg-accent hover:bg-accent/90 text-charcoal'
+                }`}
+              >
+                {isSubmitting ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Send className="w-5 h-5" />
+                )}
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+              </motion.button>
+
+              {/* Success Message */}
+              {submitStatus === 'success' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-green-600 dark:text-green-400"
+                >
+                  <CheckCircle className="w-5 h-5" />
+                  <span>Message sent successfully! I'll get back to you soon.</span>
+                </motion.div>
+              )}
+
+              {/* Error Message */}
+              {submitStatus === 'error' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-red-600 dark:text-red-400"
+                >
+                  <XCircle className="w-5 h-5" />
+                  <span>Failed to send message. Please try again or contact me directly.</span>
+                </motion.div>
+              )}
+            </div>
           </motion.form>
         </div>
       </div>
