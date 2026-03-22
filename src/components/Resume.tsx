@@ -60,10 +60,10 @@ export const Resume: React.FC = () => {
 
   const education = [
     {
-      degree: 'Ph.D. in Electrical Engineering (Machine Learning)',
+      degree: 'M.S. in Machine Learning Engineering',
       school: 'Drexel University, Philadelphia, PA',
-      period: 'September 2023 - June 2027',
-      focus: 'Specialization in Machine Learning',
+      period: 'September 2025 - Present',
+      focus: 'Specialization in AI and Machine Learning',
     },
     {
       degree: 'M.S. in Data Science',
