@@ -1,134 +1,123 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 
-const TypewriterText: React.FC<{ text: string; delay?: number; onComplete?: () => void }> = ({ 
-  text, 
-  delay = 0,
-  onComplete 
-}) => {
-  const [displayText, setDisplayText] = useState('');
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [startTyping, setStartTyping] = useState(false);
-
-  useEffect(() => {
-    const delayTimeout = setTimeout(() => {
-      setStartTyping(true);
-    }, delay);
-
-    return () => clearTimeout(delayTimeout);
-  }, [delay]);
-
-  useEffect(() => {
-    if (!startTyping) return;
-
-    if (currentIndex < text.length) {
-      const timeout = setTimeout(() => {
-        setDisplayText(prev => prev + text[currentIndex]);
-        setCurrentIndex(prev => prev + 1);
-      }, 100);
-
-      return () => clearTimeout(timeout);
-    } else if (onComplete) {
-      onComplete();
-    }
-  }, [currentIndex, text, startTyping, onComplete]);
-
-  return (
-    <motion.span
-      className="inline-block text-charcoal dark:text-cream"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      {displayText}
-      {currentIndex === text.length && (
-        <motion.span
-          className="inline-block w-0.5 h-6 bg-accent ml-1"
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
-        />
-      )}
-    </motion.span>
-  );
-};
-
-const SequentialTypewriter: React.FC<{ texts: string[]; delay?: number }> = ({ texts, delay = 0 }) => {
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-
-  const handleComplete = () => {
-    if (currentTextIndex < texts.length - 1) {
-      setCurrentTextIndex(prev => prev + 1);
-    }
-  };
-
-  if (currentTextIndex >= texts.length) return null;
-
-  return (
-    <TypewriterText
-      text={texts[currentTextIndex]}
-      delay={currentTextIndex === 0 ? delay : 500}
-      onComplete={handleComplete}
-      key={currentTextIndex}
-    />
-  );
-};
+const roles = [
+  'Full-Stack AI Engineer',
+  'LangGraph · RAG Pipelines',
+  'FastAPI · React · Python',
+  'Open to Roles',
+];
 
 export const Hero: React.FC = () => {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="min-h-screen flex flex-col justify-center items-center relative px-4 py-20"
-    >
-      <div className="text-center max-w-4xl mx-auto">
-        <motion.h1
-          className="text-5xl md:text-7xl font-bold mb-6 space-x-3 text-charcoal dark:text-cream"
-        >
-          <TypewriterText text="Chirayu" delay={0} />{' '}
-          <TypewriterText text="Patel" delay={1000} />
-        </motion.h1>
-        
-        <motion.h2
-          className="text-2xl md:text-3xl mb-8 space-x-2 text-accent flex justify-center items-center gap-2"
-        >
-          <SequentialTypewriter 
-            texts={[
-              "Data Scientist and Photographer"
-            ]} 
-            delay={2000}
-          />
-        </motion.h2>
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayed, setDisplayed] = useState('');
+  const [charIndex, setCharIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 4.5 }}
-          className="text-lg md:text-xl text-charcoal/80 dark:text-cream/80 mb-12 max-w-2xl mx-auto"
-          whileHover={{ scale: 1.02 }}
-        >
-          Transforming data into insights, code into solutions, and moments into memories.
+  useEffect(() => {
+    const current = roles[roleIndex];
+    if (!deleting && charIndex < current.length) {
+      const t = setTimeout(() => {
+        setDisplayed(current.slice(0, charIndex + 1));
+        setCharIndex(c => c + 1);
+      }, 55);
+      return () => clearTimeout(t);
+    } else if (!deleting && charIndex === current.length) {
+      const t = setTimeout(() => setDeleting(true), 2200);
+      return () => clearTimeout(t);
+    } else if (deleting && charIndex > 0) {
+      const t = setTimeout(() => {
+        setDisplayed(current.slice(0, charIndex - 1));
+        setCharIndex(c => c - 1);
+      }, 28);
+      return () => clearTimeout(t);
+    } else if (deleting && charIndex === 0) {
+      setDeleting(false);
+      setRoleIndex(r => (r + 1) % roles.length);
+    }
+  }, [charIndex, deleting, roleIndex]);
+
+  const container = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 18 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
+  };
+
+  return (
+    <section id="home" className="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-24 pt-20 pb-12 max-w-5xl mx-auto">
+      <motion.div variants={container} initial="hidden" animate="show">
+
+        {/* Status pill */}
+        <motion.div variants={item} className="mb-8">
+          <span className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Open to full-time roles · Philadelphia, PA
+          </span>
+        </motion.div>
+
+        {/* Name */}
+        <motion.h1 variants={item} className="text-5xl md:text-7xl font-semibold tracking-tight text-gray-950 dark:text-white mb-4 leading-[1.08]">
+          Chirayu Patel
+        </motion.h1>
+
+        {/* Typewriter role */}
+        <motion.div variants={item} className="h-10 mb-6">
+          <span className="text-xl md:text-2xl font-mono text-gray-400 dark:text-gray-500">
+            {displayed}
+            <span className="animate-pulse">|</span>
+          </span>
+        </motion.div>
+
+        {/* One-liner */}
+        <motion.p variants={item} className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mb-10 leading-relaxed font-light">
+          I build AI agents, RAG pipelines, and full-stack applications. Currently finishing my{' '}
+          <span className="text-gray-900 dark:text-gray-200 font-medium">MS in ML Engineering at Drexel</span>
+          , previously at{' '}
+          <span className="text-gray-900 dark:text-gray-200 font-medium">Oak Ridge National Laboratory</span>.
         </motion.p>
 
-        <motion.a
-          href="#projects"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ delay: 4 }}
-          className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-charcoal px-8 py-3 rounded-full text-lg font-medium transition-colors"
-        >
-          Explore My Work
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+        {/* CTAs */}
+        <motion.div variants={item} className="flex flex-wrap gap-3 mb-14">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 bg-gray-950 dark:bg-white text-white dark:text-gray-950 px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
           >
-            <ArrowDown className="w-5 h-5" />
-          </motion.span>
-        </motion.a>
-      </div>
-    </motion.section>
+            View Projects <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-5 py-2.5 rounded-lg text-sm font-medium hover:border-gray-400 dark:hover:border-gray-500 transition-colors"
+          >
+            Get in Touch
+          </a>
+        </motion.div>
+
+        {/* Social links */}
+        <motion.div variants={item} className="flex items-center gap-5">
+          {[
+            { href: 'https://github.com/chirayupatel9', icon: <Github className="w-4 h-4" />, label: 'GitHub' },
+            { href: 'https://linkedin.com/in/chirayupatel9', icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
+            { href: 'mailto:hichirayu@gmail.com', icon: <Mail className="w-4 h-4" />, label: 'Email' },
+          ].map(({ href, icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              {icon}
+              <span>{label}</span>
+            </a>
+          ))}
+        </motion.div>
+
+      </motion.div>
+    </section>
   );
 };

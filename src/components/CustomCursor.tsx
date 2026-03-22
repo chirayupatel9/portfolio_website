@@ -18,14 +18,14 @@ export const CustomCursor: React.FC = () => {
   }, []);
 
   return (
-    <>
+    <div className="custom-cursor pointer-events-none fixed inset-0 z-[100]" aria-hidden>
       <motion.div
-        className="fixed top-0 left-0 w-4 h-4 bg-accent/80 rounded-full mix-blend-difference pointer-events-none z-50"
+        className="fixed top-0 left-0 w-4 h-4 rounded-full pointer-events-none bg-gray-950 dark:bg-white opacity-90"
         animate={{ x: position.x - 8, y: position.y - 8 }}
         transition={{ type: "spring", stiffness: 500, damping: 28 }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border-2 border-accent/80 rounded-full mix-blend-difference pointer-events-none z-50"
+        className="fixed top-0 left-0 w-8 h-8 border-2 rounded-full pointer-events-none border-gray-950 dark:border-white opacity-80"
         animate={{
           x: position.x - 16,
           y: position.y - 16,
@@ -33,6 +33,6 @@ export const CustomCursor: React.FC = () => {
         }}
         transition={{ type: "spring", stiffness: 250, damping: 20 }}
       />
-    </>
+    </div>
   );
 };

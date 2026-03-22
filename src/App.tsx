@@ -1,29 +1,86 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ThemeToggle } from './components/ThemeToggle';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
-import { Photography } from './components/Photography';
 import { Resume } from './components/Resume';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { Background } from './components/Background';
-import { LoadingScreen } from './components/LoadingScreen';
+import { Photography } from './components/Photography';
 import { CustomCursor } from './components/CustomCursor';
+
+const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Resume', href: '#resume' },
+  { label: 'Contact', href: '#contact' },
+];
+
+function Navbar({ isDark, toggleTheme }: { isDark: boolean; toggleTheme: () => void }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handler);
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.4, delay: 0.2 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-24 h-14 flex items-center justify-between">
+        <a href="#home" className="text-sm font-mono font-medium text-gray-900 dark:text-white">
+          cp<span className="text-gray-400">.dev</span>
+        </a>
+
+        <nav className="hidden md:flex items-center gap-6">
+          {NAV_LINKS.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <button
+            onClick={toggleTheme}
+            className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition-colors text-xs"
+            aria-label="Toggle theme"
+          >
+            {isDark ? '☀' : '☾'}
+          </button>
+          <a
+            href="#contact"
+            className="hidden md:inline-flex text-xs font-medium bg-gray-950 dark:bg-white text-white dark:text-gray-950 px-4 py-1.5 rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+          >
+            Hire Me
+          </a>
+        </div>
+      </div>
+    </motion.header>
+  );
+}
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return savedTheme === 'dark' || (!savedTheme && prefersDark);
+      const saved = localStorage.getItem('theme');
+      return saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
     }
     return false;
   });
-
-  const [isLoading, setIsLoading] = useState(true);
-  const { scrollY } = useScroll();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -36,88 +93,27 @@ function App() {
     }
   }, [isDark]);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
-        setIsDark(e.matches);
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  useEffect(() => {
-    setTimeout(() => setIsLoading(false), 2000);
-  }, []);
-
-  const toggleTheme = () => setIsDark(!isDark);
-
-  // Adjusted parallax transform values with wider ranges and smaller offsets
-  const heroY = useTransform(scrollY, [0, 800], [0, 150]);
-  const aboutY = useTransform(scrollY, [400, 1200], [0, 100]);
-  const projectsY = useTransform(scrollY, [800, 1600], [0, 100]);
-  const photographyY = useTransform(scrollY, [1200, 2000], [0, 100]);
-  const resumeY = useTransform(scrollY, [1600, 2400], [0, 100]);
-  const contactY = useTransform(scrollY, [2000, 2800], [0, 100]);
+  const toggleTheme = () => setIsDark(d => !d);
 
   return (
-    <>
+    <div className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300">
       <CustomCursor />
-      <AnimatePresence mode="wait">
-        {isLoading ? (
-          <LoadingScreen key="loading" />
-        ) : (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="min-h-screen relative overflow-hidden"
-          >
-            {/* Static gradient background */}
-            <div className="fixed inset-0 z-0">
-              <div className="absolute inset-0 bg-gradient-to-b from-primary-ocean/5 via-white to-primary-teal/5 dark:from-primary-dark-ocean dark:via-primary-forest dark:to-primary-dark-teal transition-colors duration-700" />
-            </div>
-            
-            {/* Particles layer */}
-            <div className="fixed inset-0 z-10">
-              <Background />
-            </div>
-
-            {/* Content layer with parallax */}
-            <div className="relative z-20">
-              <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-              
-              {/* Sections with adjusted spacing */}
-              <div className="space-y-32">
-                <motion.div style={{ y: heroY }}>
-                  <Hero />
-                </motion.div>
-                <motion.div style={{ y: aboutY }}>
-                  <About />
-                </motion.div>
-                <motion.div style={{ y: projectsY }}>
-                  <Projects />
-                </motion.div>
-                <motion.div style={{ y: photographyY }}>
-                  <Photography />
-                </motion.div>
-                <motion.div style={{ y: resumeY }}>
-                  <Resume />
-                </motion.div>
-                <motion.div style={{ y: contactY }}>
-                  <Contact />
-                </motion.div>
-              </div>
-
-              <Footer />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+      <main>
+        <Hero />
+        <div className="border-t border-gray-100 dark:border-gray-800" />
+        <About />
+        <div className="border-t border-gray-100 dark:border-gray-800" />
+        <Projects />
+        <div className="border-t border-gray-100 dark:border-gray-800" />
+        <Photography />
+        <div className="border-t border-gray-100 dark:border-gray-800" />
+        <Resume />
+        <div className="border-t border-gray-100 dark:border-gray-800" />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

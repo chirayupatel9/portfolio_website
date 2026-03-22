@@ -5,38 +5,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#141E1D',
-        cream: '#CCD4DD',
-        accent: '#446063',
-        surface: {
-          light: 'rgba(204, 212, 221, 0.95)',
-          dark: 'rgba(20, 30, 29, 0.95)',
-        }
-      },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        cream: '#f7f4ef',
+        charcoal: '#1f1d1b',
+        accent: '#ffc183',
       },
       boxShadow: {
-        'elevation-1': '0 1px 3px rgba(20, 30, 29, 0.12), 0 1px 2px rgba(20, 30, 29, 0.24)',
-        'elevation-2': '0 3px 6px rgba(20, 30, 29, 0.15), 0 2px 4px rgba(20, 30, 29, 0.12)',
-        'elevation-3': '0 10px 20px rgba(20, 30, 29, 0.15), 0 3px 6px rgba(20, 30, 29, 0.10)',
-        'elevation-4': '0 14px 28px rgba(20, 30, 29, 0.25), 0 10px 10px rgba(20, 30, 29, 0.22)',
-        'elevation-5': '0 19px 38px rgba(20, 30, 29, 0.30), 0 15px 12px rgba(20, 30, 29, 0.22)',
+        'elevation-1':
+          '0 1px 3px 0 rgb(0 0 0 / 0.12), 0 1px 2px -1px rgb(0 0 0 / 0.12)',
+        'elevation-2':
+          '0 4px 6px -1px rgb(0 0 0 / 0.12), 0 2px 4px -2px rgb(0 0 0 / 0.12)',
+        'elevation-3':
+          '0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.12)',
+        'elevation-4':
+          '0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.12)',
       },
-      animation: {
-        'gradient': 'gradient 15s ease infinite',
-      },
-      keyframes: {
-        gradient: {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center'
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center'
-          },
-        },
+      fontFamily: {
+        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+        mono: ['DM Mono', 'ui-monospace', 'monospace'],
       },
     },
   },
