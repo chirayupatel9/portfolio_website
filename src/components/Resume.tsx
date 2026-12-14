@@ -16,7 +16,7 @@ export const Resume: React.FC = () => {
     {
       title: 'AI Engineer',
       company: 'Dataerai',
-      location: 'Mumbai, India',
+      location: 'Remote',
       period: 'October 2025 - Present',
       description: [
         'Build the AI layer of a research data platform: natural-language search, agentic AI chat, embedding visualization, model fine-tuning and model inference hosting.',
