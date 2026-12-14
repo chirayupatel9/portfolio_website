@@ -19,11 +19,12 @@ export const Resume: React.FC = () => {
       location: 'Mumbai, India',
       period: 'October 2025 - Present',
       description: [
-        'Build the AI layer of a research data platform: natural-language search, agentic AI chat, embedding visualization and model fine-tuning.',
+        'Build the AI layer of a research data platform: natural-language search, agentic AI chat, embedding visualization, model fine-tuning and model inference hosting.',
         'Built "Ask AI" search, where an LLM turns plain-English questions into structured queries, fused with CLIP semantic search over pgvector via reciprocal rank fusion, with per-org AI policy gates and audit logging.',
         'Built an agentic AI chat with tool calling, streamed answers and source citations, served from a self-hosted LLM on vLLM with hosted-provider failover.',
         'Shipped interactive embedding maps (PCA / t-SNE / UMAP) of collections and search results in PixiJS, backed by Temporal workflows, plus an embeddings admin dashboard.',
         'Built a LoRA fine-tuning pipeline for OpenCLIP on domain image–caption pairs, with promotion gated on nDCG@10 against a held-out benchmark, plus the evaluation harness and model bake-off behind it.',
+        'Led model inference hosting: users run their own models as inference services on their GPU runners, with metadata-based rules that trigger realtime to nightly batch runs, scale-to-zero serving, and results written back to Postgres as embeddings and predictions.',
         'Also work across the Django API, Go transfer workers and React/Electron apps, shipped through GitLab CI and Helm on Kubernetes.',
       ],
     },
