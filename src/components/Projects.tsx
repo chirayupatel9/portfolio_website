@@ -16,8 +16,8 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'Dataerai Data Transfer Platform',
-    org: 'Dataerai',
+    title: 'Dataerai',
+    org: 'AI Engineer',
     period: 'Oct 2025 – Present',
     description: 'Platform for moving and migrating large research datasets between storage providers.',
     bullets: [
@@ -42,6 +42,20 @@ const projects: Project[] = [
     tech: ['TypeScript', 'Next.js', 'React', 'NestJS', 'PostgreSQL', 'Better Auth', 'Docker', 'Caddy'],
     github: 'https://github.com/chirayupatel9/ledger',
     highlight: true,
+  },
+  {
+    title: 'Spine',
+    org: 'Personal Project',
+    period: 'Nov 2026 – Present',
+    description: 'Self-hosted album viewer that shows a music collection as a row of album spines on a wall display.',
+    bullets: [
+      'Pulls albums from Spotify, YouTube Music, a local music folder or a demo shelf; tap a spine to open the album and start playing',
+      'Finds cover art automatically from embedded tags, album folders, iTunes Search and MusicBrainz',
+      'FastAPI server with Google and Spotify sign-in and a separate shelf for each user; installable PWA plus a native Android app',
+      'Audio visualizers, colour-sorted shelves, drag-to-reorder and a fullscreen wall mode for a mounted screen',
+    ],
+    tech: ['Python', 'FastAPI', 'JavaScript', 'PWA', 'Kotlin', 'Android', 'Spotify API', 'YouTube API', 'Docker'],
+    github: 'https://github.com/chirayupatel9/spine',
   },
   {
     title: 'Drop',
