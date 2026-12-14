@@ -19,9 +19,12 @@ export const Resume: React.FC = () => {
       location: 'Mumbai, India',
       period: 'October 2025 - Present',
       description: [
-        'Building a platform for moving and migrating large research datasets between storage providers, including Globus.',
-        'Developing backend services across a Django API and Go migration and transfer workers, plus the React web console and Electron desktop app.',
-        'Shipping through GitLab CI with unit and end-to-end test suites and Helm-based Kubernetes deployments.',
+        'Build the AI layer of a research data platform: natural-language search, agentic AI chat, embedding visualization and model fine-tuning.',
+        'Built "Ask AI" search, where an LLM turns plain-English questions into structured queries, fused with CLIP semantic search over pgvector via reciprocal rank fusion, with per-org AI policy gates and audit logging.',
+        'Built an agentic AI chat with tool calling, streamed answers and source citations, served from a self-hosted LLM on vLLM with hosted-provider failover.',
+        'Shipped interactive embedding maps (PCA / t-SNE / UMAP) of collections and search results in PixiJS, backed by Temporal workflows, plus an embeddings admin dashboard.',
+        'LoRA fine-tuned OpenCLIP on domain image–caption pairs, gated on nDCG@10 against a held-out benchmark, and built the evaluation harness and model bake-off behind it.',
+        'Also work across the Django API, Go transfer workers and React/Electron apps, shipped through GitLab CI and Helm on Kubernetes.',
       ],
     },
     {
