@@ -24,7 +24,7 @@ const projects: Project[] = [
       'AI search: an LLM turns plain-English questions into structured queries, fused with CLIP semantic search over pgvector using reciprocal rank fusion, behind per-org AI policy gates',
       'AI chat: tool-calling agent with streamed answers and source citations, served from a self-hosted LLM on vLLM with hosted-provider failover and permission-aware data access',
       'Embedding visualization: zoomable 2D thumbnail maps of collections and search results (PCA / t-SNE / UMAP) rendered in PixiJS, plus an embeddings admin dashboard',
-      'Fine-tuning: LoRA fine-tuned OpenCLIP on domain image–caption pairs, gated on nDCG@10 against a held-out benchmark, with an eval harness and model bake-off behind it',
+      'Fine-tuning: built a LoRA fine-tuning pipeline for OpenCLIP on domain image–caption pairs (PEFT + InfoNCE), with promotion gated on nDCG@10 against a held-out benchmark, plus an eval harness and model bake-off',
       'Built on a platform that moves and migrates large research datasets: Django API, Temporal workflows, Go transfer workers, React and Electron apps',
     ],
     tech: ['Python', 'PyTorch', 'OpenCLIP', 'LoRA / PEFT', 'vLLM', 'pgvector', 'Django', 'Temporal', 'React', 'PixiJS', 'Go', 'Kubernetes'],
