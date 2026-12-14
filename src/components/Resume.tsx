@@ -14,6 +14,17 @@ const fadeUp = {
 export const Resume: React.FC = () => {
   const experience = [
     {
+      title: 'AI Engineer',
+      company: 'Dataerai',
+      location: 'Mumbai, India',
+      period: 'October 2025 - Present',
+      description: [
+        'Building a platform for moving and migrating large research datasets between storage providers, including Globus.',
+        'Developing backend services across a Django API and Go migration and transfer workers, plus the React web console and Electron desktop app.',
+        'Shipping through GitLab CI with unit and end-to-end test suites and Helm-based Kubernetes deployments.',
+      ],
+    },
+    {
       title: 'Graduate Research Intern',
       company: 'Oak Ridge National Laboratory',
       location: 'Oak Ridge, Tennessee',

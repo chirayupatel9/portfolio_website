@@ -6,7 +6,7 @@ const roles = [
   'Full-Stack AI Engineer',
   'LangGraph · RAG Pipelines',
   'FastAPI · React · Python',
-  'Open to Roles',
+  'Open to Opportunities',
 ];
 
 export const Hero: React.FC = () => {
@@ -56,7 +56,7 @@ export const Hero: React.FC = () => {
         <motion.div variants={item} className="mb-8">
           <span className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1.5 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Open to full-time roles · Philadelphia, PA
+            Open to opportunities · Mumbai, India
           </span>
         </motion.div>
 
@@ -75,7 +75,9 @@ export const Hero: React.FC = () => {
 
         {/* One-liner */}
         <motion.p variants={item} className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mb-10 leading-relaxed font-light">
-          I build AI agents, RAG pipelines, and full-stack applications. Currently finishing my{' '}
+          I build AI agents, RAG pipelines, and full-stack applications. Currently an{' '}
+          <span className="text-gray-900 dark:text-gray-200 font-medium">AI Engineer at Dataerai</span>
+          {' '}and pursuing my{' '}
           <span className="text-gray-900 dark:text-gray-200 font-medium">MS in ML Engineering at Drexel</span>
           , previously at{' '}
           <span className="text-gray-900 dark:text-gray-200 font-medium">Oak Ridge National Laboratory</span>.
@@ -102,7 +104,7 @@ export const Hero: React.FC = () => {
           {[
             { href: 'https://github.com/chirayupatel9', icon: <Github className="w-4 h-4" />, label: 'GitHub' },
             { href: 'https://linkedin.com/in/chirayupatel9', icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
-            { href: 'mailto:hichirayu@gmail.com', icon: <Mail className="w-4 h-4" />, label: 'Email' },
+            { href: 'mailto:hello@chirayupatel.dev', icon: <Mail className="w-4 h-4" />, label: 'Email' },
           ].map(({ href, icon, label }) => (
             <a
               key={label}

@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
         <div className="flex items-center gap-4 text-xs text-gray-400 font-mono">
           <a href="https://github.com/chirayupatel9" target="_blank" rel="noopener noreferrer" className="hover:text-gray-700 dark:hover:text-gray-200 transition-colors">GitHub</a>
           <a href="https://linkedin.com/in/chirayupatel9" target="_blank" rel="noopener noreferrer" className="hover:text-gray-700 dark:hover:text-gray-200 transition-colors">LinkedIn</a>
-          <a href="mailto:hichirayu@gmail.com" className="hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Email</a>
+          <a href="mailto:hello@chirayupatel.dev" className="hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Email</a>
         </div>
         <span className="text-xs font-mono text-gray-300 dark:text-gray-600">chirayupatel.dev</span>
       </div>

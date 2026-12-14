@@ -16,6 +16,46 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Dataerai Data Transfer Platform',
+    org: 'Dataerai',
+    period: 'Oct 2025 – Present',
+    description: 'Platform for moving and migrating large research datasets between storage providers.',
+    bullets: [
+      'Django API with pluggable storage-provider integrations, including Globus',
+      'Go migration worker and transfer runner that execute long-running data moves',
+      'React web console and Electron desktop app, shipped through GitLab CI with unit and end-to-end suites and Helm deployments',
+    ],
+    tech: ['Python', 'Django', 'Go', 'React', 'Electron', 'PostgreSQL', 'Globus', 'Docker', 'Kubernetes', 'Helm'],
+    highlight: true,
+  },
+  {
+    title: 'Ledger',
+    org: 'Personal Project',
+    period: 'Oct 2026 – Present',
+    description: 'Self-hosted personal finance app that imports Indian bank statements and categorizes every transaction.',
+    bullets: [
+      'Imports CSV, Excel, text and scanned PDF statements with column mapping, exact paise amounts and duplicate detection',
+      'Categorization rules, transfer and refund matching, income/expense summaries, and JSON/CSV export',
+      'Next.js front end over a NestJS API and PostgreSQL, with Better Auth (password + Google), invite-only sign-up and per-user data isolation',
+      'Runs as a Docker Compose stack behind Caddy, with scripted backups and restore checks',
+    ],
+    tech: ['TypeScript', 'Next.js', 'React', 'NestJS', 'PostgreSQL', 'Better Auth', 'Docker', 'Caddy'],
+    github: 'https://github.com/chirayupatel9/ledger',
+    highlight: true,
+  },
+  {
+    title: 'Drop',
+    org: 'Personal Project',
+    period: 'Aug 2026 – Present',
+    description: 'Private file-transfer app and photo gallery for me and the people I invite, self-hosted on a home server.',
+    bullets: [
+      'Resumable uploads into a plain folder that is the source of truth; a SQLite index rebuilds itself from disk',
+      'Photo and video gallery with thumbnails, 720p video copies, a map view, comments, stars and share links',
+      'Fastify + React app with its own accounts, served over Tailscale, with nightly verified snapshot backups',
+    ],
+    tech: ['Node.js', 'Fastify', 'React', 'Vite', 'Tailwind CSS', 'SQLite', 'tus', 'Tailscale'],
+  },
+  {
     title: 'AI Dental Assistant',
     org: 'Personal Project',
     period: '2025 – Present',
@@ -27,7 +67,6 @@ const projects: Project[] = [
     ],
     tech: ['LangGraph', 'Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'MariaDB', 'Docker', 'React'],
     github: 'https://github.com/chirayupatel9',
-    highlight: true,
   },
   {
     title: 'Embedding Visualization Platform',
@@ -40,46 +79,6 @@ const projects: Project[] = [
       'React + PixiJS WebGL front-end rendering 50k+ points with lasso selection',
     ],
     tech: ['Python', 'FastAPI', 'React', 'PixiJS', 'cuML', 'UMAP', 'LMDB', 'MongoDB', 'Docker', 'AWS'],
-    github: 'https://github.com/chirayupatel9',
-    highlight: true,
-  },
-  {
-    title: 'DataFed',
-    org: 'Oak Ridge National Laboratory',
-    period: 'Jun – Dec 2025',
-    description: 'FUSE-based virtual filesystem for federated scientific data access over ZeroMQ and Protobuf.',
-    bullets: [
-      'Authorized transparent access to remote data via FUSE + ZeroMQ + Protobuf',
-      'Containerized pipelines with Elasticsearch for scalable metadata indexing and search',
-      'Optimized distributed workflows, improving reliability and developer velocity',
-    ],
-    tech: ['Rust', 'Python', 'Docker', 'ZeroMQ', 'Protobuf', 'Elasticsearch', 'Shell'],
-    github: 'https://github.com/chirayupatel9',
-  },
-  {
-    title: 'Globus-Personal-Docker',
-    org: 'Drexel University · Open Source',
-    period: 'Jun – Dec 2024',
-    description: 'Headless Docker image turning any host into a high-throughput Globus data endpoint.',
-    bullets: [
-      '10 Gbps sustained transfers in campus tests; adopted by external research labs',
-      'Staged 500 GB raw datasets nightly, eliminating >4 h of manual FTP loads',
-      'Released on GitHub and GHCR with automated CI/CD via GitHub Actions',
-    ],
-    tech: ['Docker', 'Python', 'GitHub Actions', 'GHCR', 'CI/CD'],
-    github: 'https://github.com/chirayupatel9',
-  },
-  {
-    title: 'Book Data Analysis',
-    org: 'Drexel University',
-    period: 'Sep 2023 – May 2024',
-    description: 'End-to-end data analysis pipeline over Open Library and Google Books APIs.',
-    bullets: [
-      'Combined Open Library + Google Books APIs into a robust unified dataset',
-      'ML-based recommendation system with improved accuracy via feature engineering',
-      'Visualizations identifying top publishers and industry trends for stakeholders',
-    ],
-    tech: ['Python', 'scikit-learn', 'Open Library API', 'Google Books API', 'Matplotlib', 'Pandas'],
     github: 'https://github.com/chirayupatel9',
   },
 ];
