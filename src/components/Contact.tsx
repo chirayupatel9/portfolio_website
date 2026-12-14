@@ -6,8 +6,8 @@ import emailjs from '@emailjs/browser';
 const socials = [
   {
     label: 'Email',
-    value: 'hichirayu@gmail.com',
-    href: 'mailto:hichirayu@gmail.com',
+    value: 'hello@chirayupatel.dev',
+    href: 'mailto:hello@chirayupatel.dev',
     icon: <Mail className="w-4 h-4" />,
   },
   {
@@ -43,7 +43,7 @@ export const Contact: React.FC = () => {
         from_name: formData.name,
         from_email: formData.email,
         message: formData.message,
-        to_email: 'hichirayu@gmail.com',
+        to_email: 'hello@chirayupatel.dev',
       });
       setSubmitStatus('success');
       setFormData({ name: '', email: '', message: '' });
@@ -84,7 +84,7 @@ export const Contact: React.FC = () => {
         transition={{ delay: 0.1 }}
         className="text-gray-500 dark:text-gray-400 mb-12 max-w-lg"
       >
-        I'm actively looking for full-time AI/ML engineering roles. If you're hiring or just want to connect, I'd love to hear from you.
+        I'm always open to interesting AI/ML engineering opportunities. If you're hiring, building something cool, or just want to connect, I'd love to hear from you.
       </motion.p>
 
       <div className="grid md:grid-cols-2 gap-12">

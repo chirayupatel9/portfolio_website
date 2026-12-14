@@ -10,6 +10,12 @@ const skills = [
 
 const timeline = [
   {
+    period: 'Oct 2025–Present',
+    role: 'AI Engineer',
+    org: 'Dataerai',
+    detail: 'AI search, agentic chat, embedding maps, CLIP fine-tuning and model inference hosting for a research data platform.',
+  },
+  {
     period: 'Jun–Sep 2025',
     role: 'Graduate Research Intern',
     org: 'Oak Ridge National Laboratory',
@@ -66,13 +72,16 @@ export const About: React.FC = () => {
             I'm a graduate student at <span className="text-gray-900 dark:text-gray-200 font-medium">Drexel University</span> (MS in ML Engineering, expected 2027), with a background spanning AI research, distributed systems, and full-stack development.
           </p>
           <p>
-            At <span className="text-gray-900 dark:text-gray-200 font-medium">Oak Ridge National Laboratory</span>, I built high-performance backend services in Rust and Python for scientific data management. At Drexel's CCI lab, I shipped a production RAG pipeline with LangGraph agents over enterprise database records.
+            I'm currently an AI Engineer at <span className="text-gray-900 dark:text-gray-200 font-medium">Dataerai</span>, based in Mumbai, building the AI layer of a research data platform: natural-language search, AI chat, embedding maps, model fine-tuning and model inference hosting.
+          </p>
+          <p>
+            Before that, at <span className="text-gray-900 dark:text-gray-200 font-medium">Oak Ridge National Laboratory</span>, I built high-performance backend services in Rust and Python for scientific data management. At Drexel's CCI lab, I shipped a production RAG pipeline with LangGraph agents over enterprise database records.
           </p>
           <p>
             I like owning things end-to-end — from database schema to UI — and I'm most at home in small, fast-moving teams where decisions have real weight.
           </p>
           <p className="text-sm font-mono text-emerald-600 dark:text-emerald-400">
-            → Currently open to full-time AI/ML engineering roles.
+            → Open to interesting AI/ML engineering opportunities.
           </p>
         </div>
 
