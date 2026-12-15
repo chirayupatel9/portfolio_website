@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Chirayu Patel</title>
+<meta name="description" content="Digital card for Chirayu Patel, software and AI developer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1c;
+    --ink-2: #26262a;
+    --cream: #faf7ee;
+    --cream-2: #f1ede0;
+    --page: #e8e6e0;
+    --muted: #8a8a85;
+    --gray: #b4b2a9;
+    --ring: rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #0a0a0b;
+      --ring: rgba(255,255,255,0.1);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--page); font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { min-height: 100svh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .card { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06); position: relative; }
+
+  /* ===== FRONT ===== */
+  .front { background: var(--ink); color: var(--cream); aspect-ratio: 1.75 / 1; position: relative; overflow: hidden; }
+  .front .brand { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; align-items: center; gap: 10px; z-index: 2; }
+  .front .brand .mono { width: 30px; height: 30px; flex-shrink: 0; }
+  .front .brand .labels { line-height: 1.15; }
+  .front .brand .labels .one { font-weight: 700; font-size: 15px; color: var(--cream); }
+  .front .brand .labels .two { font-weight: 400; font-size: 11px; color: var(--gray); margin-top: 1px; }
+  .front .hero {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+    font-weight: 400;
+    color: var(--cream);
+    font-size: 24.5vw;
+    max-font-size: 100px;
+    letter-spacing: -0.03em;
+    line-height: 0.78;
+    text-align: center;
+    padding-bottom: 6px;
+    pointer-events: none;
+  }
+  /* Cap at small screens so it doesn't clip: 420px * 0.245 = 103px */
+  @media (min-width: 420px) {
+    .front .hero { font-size: 102px; }
+  }
+
+  /* ===== BACK ===== */
+  .back {
+    position: relative;
+    background: var(--cream);
+    color: var(--ink);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+  }
+  .back-top {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 20px 20px 22px;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+  }
+  .back-top .qr {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 8px;
+    width: 120px;
+    aspect-ratio: 1;
+  }
+  .back-top .qr svg { width: 100%; height: 100%; display: block; }
+  .back-top .brand-block { display: flex; flex-direction: column; gap: 10px; }
+  .back-top .brand-block .brand { display: flex; align-items: center; gap: 10px; }
+  .back-top .brand-block .brand .mono { width: 28px; height: 28px; flex-shrink: 0; }
+  .back-top .brand-block .brand .labels { line-height: 1.2; }
+  .back-top .brand-block .brand .labels .one { font-weight: 700; font-size: 15px; color: var(--cream); }
+  .back-top .brand-block .brand .labels .two { font-weight: 400; font-size: 11px; color: var(--gray); }
+  .back-top .scan-line { font-size: 11px; color: var(--gray); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .back-top .scan-url { font-size: 13px; color: var(--cream); font-weight: 600; margin-top: 2px; word-break: break-all; }
+
+  .back-bottom { padding: 20px 20px 22px; position: relative; }
+  .back-bottom .name { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; margin: 0; line-height: 1.1; color: var(--ink); }
+  .back-bottom .title { font-size: 14px; font-weight: 700; color: var(--ink); margin: 6px 0 10px; }
+  .back-bottom .rule { width: 40px; height: 2px; background: var(--ink); border-radius: 1px; }
+  .back-bottom ul.lines { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .back-bottom ul.lines li > a, .back-bottom ul.lines li > span { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; min-height: 36px; }
+  .back-bottom ul.lines li a:active { opacity: 0.6; }
+  .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--cream); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .dot svg { width: 15px; height: 15px; }
+
+  /* ===== ACTIONS ===== */
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .btn { appearance: none; border: 0.5px solid var(--ring); background: var(--cream); color: var(--ink); font-family: inherit; font-weight: 600; font-size: 14px; padding: 15px 16px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 100ms ease, background 150ms ease; text-decoration: none; }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary { background: var(--ink); color: var(--cream); border-color: transparent; }
+  .btn.primary:hover { background: var(--ink-2); }
+  .btn svg { width: 16px; height: 16px; }
+
+  .meta { text-align: center; color: var(--muted); font-size: 11px; margin-top: 8px; letter-spacing: 0.04em; }
+
+  .toast { position: fixed; left: 50%; bottom: 36px; transform: translate(-50%, 80px); background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 500; opacity: 0; transition: transform 240ms cubic-bezier(.2,.9,.2,1), opacity 160ms; pointer-events: none; z-index: 20; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body { color: #eceae1; }
+    :root:not([data-theme="light"]) .btn { background: #17181a; color: #faf7ee; border-color: rgba(255,255,255,0.08); }
+    :root:not([data-theme="light"]) .btn.primary { background: #faf7ee; color: #1a1a1c; }
+    :root:not([data-theme="light"]) .meta { color: #6e6e68; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- FRONT -->
+  <section class="card" aria-label="Front of the card">
+    <div class="front">
+      <div class="brand">
+        <svg class="mono" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#faf7ee" stroke-width="2.4"/>
+          <path d="M 56 32 Q 36 32 36 50 Q 36 68 56 68" fill="none" stroke="#faf7ee" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M 50 40 L 50 78 M 50 40 Q 64 40 64 50 Q 64 60 50 60" fill="none" stroke="#faf7ee" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="labels">
+          <div class="one">Parallux</div>
+          <div class="two">Software and AI</div>
+        </div>
+      </div>
+      <div class="hero">PARALLUX</div>
+    </div>
+  </section>
+
+  <!-- BACK -->
+  <section class="card" aria-label="Back of the card">
+    <div class="back">
+      <div class="back-top">
+        <div class="qr" aria-label="QR code to chirayupatel.dev">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g fill="#1a1a1c" id="qrDots"></g>
+          </svg>
+        </div>
+        <div class="brand-block">
+          <div class="brand">
+            <svg class="mono" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#faf7ee" stroke-width="2.4"/>
+              <path d="M 56 32 Q 36 32 36 50 Q 36 68 56 68" fill="none" stroke="#faf7ee" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M 50 40 L 50 78 M 50 40 Q 64 40 64 50 Q 64 60 50 60" fill="none" stroke="#faf7ee" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="labels">
+              <div class="one">Parallux</div>
+              <div class="two">chirayupatel.dev</div>
+            </div>
+          </div>
+          <div>
+            <div class="scan-line">Scan to visit</div>
+            <div class="scan-url">chirayupatel.dev</div>
+          </div>
+        </div>
+      </div>
+      <div class="back-bottom">
+        <h1 class="name">CHIRAYU PATEL</h1>
+        <p class="title">Software and AI developer</p>
+        <div class="rule"></div>
+        <ul class="lines" aria-label="Contact details">
+          <li>
+            <a href="tel:+919978711883" aria-label="Call Chirayu">
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              +91 99787 11883
+            </a>
+          </li>
+          <li>
+            <a href="mailto:hello@chirayupatel.dev" aria-label="Email Chirayu">
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              hello@chirayupatel.dev
+            </a>
+          </li>
+          <li>
+            <a href="https://chirayupatel.dev" target="_blank" rel="noopener" aria-label="Visit website">
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </span>
+              chirayupatel.dev
+            </a>
+          </li>
+          <li>
+            <span>
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              Valsad, Gujarat
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn primary" id="saveBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+      Save contact
+    </button>
+    <button class="btn" id="shareBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v14"/></svg>
+      Share
+    </button>
+  </div>
+
+  <p class="meta">Parallux · chirayupatel.dev</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+<script>
+// Inject the QR dots
+(function(){
+  var dots = "<circle cx=\"1.724\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"1.724\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"5.172\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"8.621\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"12.069\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"15.517\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"18.966\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"22.414\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"25.862\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"29.310\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"32.759\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"36.207\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"39.655\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"43.103\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"46.552\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"50.000\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"53.448\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"56.897\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"60.345\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"63.793\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"67.241\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"25.862\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"70.690\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"74.138\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"77.586\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"81.034\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"36.207\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"74.138\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"84.483\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"67.241\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"91.379\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"87.931\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"29.310\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"98.276\" cy=\"91.379\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"43.103\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"46.552\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"56.897\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"77.586\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"84.483\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"87.931\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"94.828\" r=\"1.655\"/><circle cx=\"1.724\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"5.172\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"8.621\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"12.069\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"15.517\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"18.966\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"22.414\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"32.759\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"39.655\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"50.000\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"53.448\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"60.345\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"63.793\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"70.690\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"81.034\" cy=\"98.276\" r=\"1.655\"/><circle cx=\"94.828\" cy=\"98.276\" r=\"1.655\"/>";
+  var el = document.getElementById('qrDots');
+  if (el) el.innerHTML = dots;
+})();
+
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+}
+
+// Inside the Claude viewer the page is sandboxed and cannot hand over a .vcf file;
+// on a normal website (top-level page) the contact file downloads directly.
+var sandboxed = (window.self !== window.top) || !!window.claude;
+if (sandboxed) {
+  document.getElementById('saveBtn').lastChild.textContent = ' Copy contact';
+}
+
+document.getElementById('saveBtn').addEventListener('click', async function(){
+  var vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Patel;Chirayu;;;',
+    'FN:Chirayu Patel',
+    'ORG:Parallux',
+    'TITLE:Software and AI developer',
+    'TEL;TYPE=CELL:+919978711883',
+    'EMAIL;TYPE=INTERNET:hello@chirayupatel.dev',
+    'URL:https://chirayupatel.dev',
+    'ADR;TYPE=WORK:;;;Valsad;Gujarat;;India',
+    'END:VCARD'
+  ].join('\r\n');
+  if (!sandboxed) {
+    var blob = new Blob([vcard], { type: 'text/vcard' });
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = u;
+    a.download = 'chirayu-patel.vcf';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 1000);
+    showToast('Contact file downloaded');
+    return;
+  }
+  var text = 'Chirayu Patel\nSoftware and AI developer, Parallux\n+91 99787 11883\nhello@chirayupatel.dev\nhttps://chirayupatel.dev';
+  try { await navigator.clipboard.writeText(text); showToast('Contact details copied'); }
+  catch (e) { showToast('Tap the number or email instead'); }
+});
+
+document.getElementById('shareBtn').addEventListener('click', async function(){
+  var url = sandboxed ? 'https://chirayupatel.dev' : window.location.href;
+  var payload = { title: 'Chirayu Patel', text: 'Software and AI developer', url: url };
+  try { if (navigator.share) { await navigator.share(payload); return; } } catch(e){}
+  try { await navigator.clipboard.writeText(url); showToast('Link copied'); }
+  catch(e){ showToast('Could not copy — long-press to copy'); }
+});
+</script>
+</body>
+</html>
