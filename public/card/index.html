@@ -91,7 +91,9 @@
   .back-top .brand-block .brand .labels .one { font-weight: 700; font-size: 15px; color: var(--cream); }
   .back-top .brand-block .brand .labels .two { font-weight: 400; font-size: 11px; color: var(--gray); }
   .back-top .scan-line { font-size: 11px; color: var(--gray); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-  .back-top .scan-url { font-size: 13px; color: var(--cream); font-weight: 600; margin-top: 2px; word-break: break-all; }
+  .back-top .scan-url { display: inline-block; font-size: 13px; color: var(--cream); font-weight: 600; margin-top: 2px; word-break: break-all; text-decoration: none; }
+  .back-top a.scan-url:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .back-top a.scan-url:active { opacity: 0.6; }
 
   .back-bottom { padding: 20px 20px 22px; position: relative; }
   .back-bottom .name { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; margin: 0; line-height: 1.1; color: var(--ink); }
@@ -171,7 +173,7 @@
           </div>
           <div>
             <div class="scan-line">Scan to visit</div>
-            <div class="scan-url">chirayupatel.dev</div>
+            <a class="scan-url" href="https://chirayupatel.dev" target="_blank" rel="noopener" aria-label="Visit chirayupatel.dev">chirayupatel.dev</a>
           </div>
         </div>
       </div>
